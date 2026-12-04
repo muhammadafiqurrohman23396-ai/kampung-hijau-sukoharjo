@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+/*
+  PALET KAMPUNG HIJAU: putih, hijau tua, hijau susu, coklat.
+  Semua warna situs diambil dari sini (kelas seperti bg-hijau, text-coklat-muda, border-susu-tua).
+  Nama lama (ink, krem, hutan, ...) dipertahankan sebagai alias supaya komponen lama ikut berubah.
+*/
+@theme {
+  /* putih */
+  --color-putih: #ffffff;
+  --color-gading: #f6f4ee;       /* putih hangat: latar halaman terang */
+
+  /* hijau susu */
+  --color-susu: #dde5d6;         /* latar bagian terang, chip */
+  --color-susu-tua: #b9c8b1;     /* garis, teks redup di atas hijau tua */
+
+  /* hijau tua */
+  --color-hijau-sedang: #2e5743; /* judul & tautan di atas latar terang */
+  --color-hijau: #1f3d30;        /* latar bagian gelap utama */
+  --color-hijau-gelap: #142a21;  /* kepala halaman, panel */
+  --color-hijau-malam: #0e1d17;  /* paling gelap: loader, hero, footer */
+
+  /* coklat */
+  --color-coklat-pucat: #e8d3bb; /* hover tombol coklat muda */
+  --color-coklat-muda: #d4ae87;  /* aksen di atas hijau tua (miring, garis aktif, tombol) */
+  --color-coklat: #8c5e3e;       /* label & tombol di atas latar terang */
+  --color-coklat-tua: #5e3f2b;
+
+  /* khusus keadaan darurat (satu-satunya merah, supaya tetap terbaca sebagai darurat) */
+  --color-darurat: #b0442c;
+
+  /* alias nama lama */
+  --color-ink: #18211c;          /* teks utama & latar paling gelap */
+  --color-ink-2: #121a16;
+  --color-ink-3: #1e2a24;
+  --color-ink-hangat: #18211c;
+  --color-merah: #b0442c;
+  --color-krem: #f6f4ee;
+  --color-krem-dim: #c5cfc2;
+  --color-daun: #b9c8b1;
+  --color-tanah: #8c5e3e;
+  --color-hutan: #2e5743;
+  --color-kertas: #f6f4ee;
+  --color-hutan-tua: #1f3d30;
+
+  /* SIPEWA: abu-abu kehijauan untuk teks & garis (padanan "neutral" di Figma) */
+  --color-abu-900: #18211c;
+  --color-abu-700: #34413a;
+  --color-abu-500: #5f6b64;
+  --color-abu-400: #89938d;
+  --color-abu-300: #c7cfc8;
+  --color-abu-200: #e0e5de;
+  --color-abu-100: #eef1ec;
+  --color-abu-50: #f6f7f3;
+  --color-susu-50: #eef3ea;      /* latar lembut kartu info */
+  --color-coklat-50: #f6ecdf;    /* latar info coklat (padanan accent/100) */
+
+  /* status pengaduan & akun (versi kalem, tetap mudah dibedakan) */
+  --color-st-baru: #2f6a8a;
+  --color-st-baru-bg: #e3eef3;
+  --color-st-disposisi: #6c5a86;
+  --color-st-disposisi-bg: #ece8f2;
+  --color-st-proses: #a1621f;
+  --color-st-proses-bg: #f6ead9;
+  --color-st-selesai: #2e7a4f;
+  --color-st-selesai-bg: #e2f0e6;
+  --color-st-tolak: #b0442c;
+  --color-st-tolak-bg: #f6e4df;
+  --color-st-tunggu: #5f6b64;
+  --color-st-tunggu-bg: #e9ece7;
+
+  /* SIPEWA (aplikasi pengaduan) memakai palet yang sama */
+  --color-primary-900: #1f3d30;
+  --color-primary-700: #2e5743;
+  --color-primary-600: #3d6b55;
+  --color-accent-600: #8c5e3e;
+  --color-accent-500: #d4ae87;
+
+  /*
+    Sistem huruf: dua keluarga saja.
+    - Besley: semua judul, angka besar, kutipan (serif kokoh & hangat, tetap jelas untuk lansia)
+    - Atkinson Hyperlegible: teks, tombol, formulir, label kecil (dirancang untuk pembaca berpenglihatan lemah)
+  */
+  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Besley", ui-serif, Georgia, serif;
+  --font-serif: "Besley", ui-serif, Georgia, serif;
+  --font-besley: "Besley", ui-serif, Georgia, serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-krem);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Fokus keyboard selalu terlihat */
+:focus-visible {
+  outline: 2px solid var(--color-krem);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes turun {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+/* deret kartu ulasan yang bergeser terus ke kiri (daftar digandakan, jadi -50% = satu putaran) */
+@keyframes geser-kiri {
+  to { transform: translateX(-50%); }
+}
+
+/* Kontak Darurat: denyut terang yang berjalan di garis detak (path memakai pathLength="1000") */
+@keyframes detak-jalan {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+/* Loader: langkah kaki & ayunan tangan warga yang berjalan masuk gapura */
+.ld-kaki,
+.ld-tangan {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: ld-langkah 0.32s ease-in-out infinite alternate;
+}
+.ld-kaki-b,
+.ld-tangan-b {
+  animation-delay: -0.32s;
+}
+.ld-tangan {
+  animation-name: ld-lengan;
+}
+.ld-lambat {
+  animation-duration: 0.46s;
+}
+.ld-kaki-b.ld-lambat {
+  animation-delay: -0.46s;
+}
+.ld-ayun {
+  animation: ld-ayun 0.16s ease-in-out infinite alternate;
+}
+.ld-ayun-b {
+  animation-delay: -0.08s;
+}
+@keyframes ld-langkah {
+  from { transform: rotate(26deg); }
+  to { transform: rotate(-26deg); }
+}
+@keyframes ld-lengan {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+@keyframes ld-ayun {
+  from { transform: translateY(0); }
+  to { transform: translateY(-0.6px); }
+}
+
+/* Ilustrasi Kontak Darurat: gerak kecil yang terus hidup, sedikit lebih ramai saat baris disentuh */
+.kd-ilustrasi svg * {
+  transform-box: fill-box;
+}
+.kd-sirene {
+  transform-origin: 50% 50%;
+  animation: kd-kedip 1.1s ease-in-out infinite;
+}
+.kd-api {
+  transform-origin: 50% 100%;
+  animation: kd-nyala 0.9s ease-in-out infinite alternate;
+}
+.kd-api-b {
+  animation-duration: 0.7s;
+  animation-delay: -0.3s;
+}
+.kd-asap {
+  transform-origin: 50% 50%;
+  animation: kd-asap 2.4s ease-out infinite;
+}
+.kd-asap-b {
+  animation-delay: -1.2s;
+}
+.kd-percik {
+  transform-origin: 30% 40%;
+  animation: kd-percik 1.6s steps(1, end) infinite;
+}
+.kd-lampu {
+  transform-origin: 50% 50%;
+  animation: kd-kedip 2.6s ease-in-out infinite;
+}
+.kd-kentongan {
+  transform-origin: 50% 0%;
+  animation: kd-goyang 2.2s ease-in-out infinite;
+}
+.kd-denyut {
+  transform-origin: 50% 50%;
+  animation: kd-denyut 2.4s ease-in-out infinite;
+}
+.kd-angguk {
+  transform-origin: 50% 100%;
+  animation: kd-angguk 3s ease-in-out infinite;
+}
+.group:hover .kd-ilustrasi * {
+  animation-duration: 0.5s;
+}
+@keyframes kd-kedip {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50% { opacity: 0.55; transform: scale(1.15); }
+}
+@keyframes kd-nyala {
+  from { transform: scaleY(0.88) skewX(-4deg); }
+  to { transform: scaleY(1.06) skewX(4deg); }
+}
+@keyframes kd-asap {
+  0% { opacity: 0; transform: translateY(4px) scale(0.6); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-6px) scale(1.3); }
+}
+@keyframes kd-percik {
+  0%, 46%, 60%, 100% { opacity: 1; }
+  50%, 56% { opacity: 0; }
+  70% { opacity: 0.2; }
+}
+@keyframes kd-goyang {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+@keyframes kd-denyut {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes kd-angguk {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ikon telepon bergetar sebentar lalu diam, berulang */
+@keyframes dering {
+  0%, 62%, 100% { transform: rotate(0); }
+  66%, 74%, 82% { transform: rotate(-14deg); }
+  70%, 78%, 86% { transform: rotate(14deg); }
+}
+
+/* Tekstur butiran film halus untuk bagian bertema gelap */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* lompat ke bagian halaman (lib/lompat.js): isi halaman memudar sebentar supaya tidak terlihat meloncat */
+main {
+  transition: opacity 0.2s ease;
+}
+html.menuju-bagian main {
+  opacity: 0;
+}
+
+/* Sejarah: isi kotak menyesuaikan tinggi kotak (layar pendek / HP) supaya tahun & judul tidak terpotong */
+.sj-kartu {
+  container-type: size;
+}
+@container (max-height: 340px) {
+  .sj-isi {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+}
+@container (max-height: 250px) {
+  .sj-isi {
+    -webkit-line-clamp: 2;
+  }
+}
+@container (max-height: 190px) {
+  .sj-isi-wadah {
+    display: none;
+  }
+}
+@container (max-width: 220px) {
+  .sj-isi-wadah {
+    display: none;
+  }
+}
+
+/* SIPEWA: halaman aplikasi terang, garis fokus hijau supaya terlihat di latar putih */
+.sipewa-app {
+  color-scheme: light;
+}
+.sipewa-app :focus-visible {
+  outline-color: var(--color-hijau-sedang);
+}
+.sipewa-app .sipewa-gelap :focus-visible {
+  outline-color: var(--color-coklat-muda);
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+}
+
+/* keterangan adegan di panel cerita halaman Masuk */
+@keyframes muncul-teks {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}

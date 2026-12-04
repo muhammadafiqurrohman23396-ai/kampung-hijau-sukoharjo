@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# kunci rahasia (hanya .env.example yang diunggah)
+.env*
+!.env.example
+
+# Vercel
+.vercel
